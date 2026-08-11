@@ -1,0 +1,69 @@
+{
+  "image_size": [
+    160,
+    192,
+    160
+  ],
+  "voxel_size": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "condition_dim": 16,
+  "condition_hidden_dim": 16,
+  "condition_input_dim": 8,
+  "base_channels": 16,
+  "unet_levels": 4,
+  "max_vel": 1.0,
+  "film_in_decoder": false,
+  "vecint_steps": 7,
+  "max_delta_years": 14.543463381245722,
+  "eps": 1e-06,
+  "roi_dice_infos": [
+    {
+      "level": "Type1_Level3",
+      "roi": "LateralVentricle",
+      "column": "LateralVentricle",
+      "label_index": 20,
+      "loss_weight": 1.0
+    },
+    {
+      "level": "Type1_Level3",
+      "roi": "Amyg",
+      "column": "Amyg",
+      "label_index": 7,
+      "loss_weight": 1.0
+    },
+    {
+      "level": "Type1_Level4",
+      "roi": "Hippo",
+      "column": "Hippo",
+      "label_index": 25,
+      "loss_weight": 1.0
+    },
+    {
+      "level": "Type1_Level3",
+      "roi": "SylvianFissureExt",
+      "column": "SylvianFissureExt",
+      "label_index": 24,
+      "loss_weight": 1.0
+    }
+  ],
+  "roi_dice_columns": [
+    "LateralVentricle",
+    "Amyg",
+    "Hippo",
+    "SylvianFissureExt"
+  ],
+  "condition_roi_change_rate_columns": [
+    "LateralVentricle",
+    "Amyg",
+    "Hippo",
+    "SylvianFissureExt"
+  ],
+  "condition_roi_change_available_flag": true,
+  "condition_input": "source sex + source age/100 + (target StudyDate - source StudyDate in years) / max_delta_years + selected ICV-relative ROI change rates + roi_change_available flag; ROI changes are computed as (target ROI/ICV - source ROI/ICV) / max(abs(source ROI/ICV), eps)",
+  "registration_variant": "trsaa",
+  "checkpoint_epoch": 11,
+  "experiment_name": "20260530-165051-Type1_Level2-ClinicalROIChange"
+}

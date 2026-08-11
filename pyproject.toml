@@ -1,0 +1,24 @@
+[project]
+name = "rclm"
+version = "0.1.0"
+description = "RCLM: ROI Change-conditioned Longitudinal Morphing for future brain MRI prediction (inference only)"
+requires-python = ">=3.11"
+dependencies = [
+    "nibabel>=5.2.0",
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "torch>=2.2.0",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+register = [
+    "antspyx>=0.6.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
